@@ -18,7 +18,7 @@ Right click your `Main` node and select `Add Child Node`. Search for `AL` and cr
 
 <img width="1050" height="427" alt="image" src="https://github.com/user-attachments/assets/f9b2bdca-6a3a-4c74-ada7-35d0a67d1f39" />
 
-This node has many global settings you can customise, e.g. output device, master volume, HRTF, sample rate, etc. At runtime it will automatically set the listener position/pitch/yaw to the value of `GetViewport().GetCamera3D()`.
+This node has many global settings you can customise, e.g. output device, master volume, HRTF, sample rate, etc. Also at runtime it will automatically set the listener position/pitch/yaw to the value of `GetViewport().GetCamera3D()`.
 
 ## ALSource3D Node
 
@@ -27,6 +27,8 @@ To play a sound, add an ALSource3D node to your scene. In this example, each ene
 <img width="100%" alt="image" src="https://github.com/user-attachments/assets/1ee39df7-4192-4d8a-9108-224d84fc9979" />
 
 Then set the Sound Name property on the ALSource3D node to the path relative to your root audio path, e.g. `res://audio/enemy/shoot.ogg` becomes `enemy/shoot.ogg`.
+
+The 3D position of the sound will automatically match the 3D position of its parent 3D node.
 
 To play the sound, call its `.Play()` function:
 
@@ -47,3 +49,5 @@ func destroy():
 
     queue_free()
 ```
+
+For sounds that your own player makes - e.g. gunshots and footsteps - enable the `Relative` property on the `ALSource3D`. This will disable spatialisation and play the sounds at your listener's position. It will still be affected by reverb.
