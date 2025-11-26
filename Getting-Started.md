@@ -7,3 +7,8 @@ Next, go to Project > Project Settings and add a new `custom` `string` setting c
 <img width="100%" alt="image" src="https://github.com/user-attachments/assets/63192b44-8973-4b22-ad4f-e2c5bece41d8" />
 
 Set its value to the folder that contains all your audio assets, e.g. `res://audio`, `res://sounds`, etc. When you run your project, the `OpenALManager` node will iterate over every file in this folder (and its sub-folders) and buffer them to OpenAL on background threads.
+
+TODO:
+- ALManager node (add one to your scene root)
+- ALSource3D nodes (for each sound)
+- Properties, customisation, code
